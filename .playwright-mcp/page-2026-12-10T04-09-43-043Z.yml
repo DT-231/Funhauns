@@ -1,0 +1,102 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - text: Maximalist Home Decor
+    - button "Dismiss announcement" [ref=e3]: ×
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "FunHaus home" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - text: FunHaus
+      - navigation "Main" [ref=e7]:
+        - link "Living Room" [ref=e8] [cursor=pointer]:
+          - /url: /living-room
+        - link "Bedroom" [ref=e9] [cursor=pointer]:
+          - /url: /bedroom
+        - link "Nursery" [ref=e10] [cursor=pointer]:
+          - /url: /nursery
+        - link "Striped Ceilings" [ref=e11] [cursor=pointer]:
+          - /url: /striped-ceilings
+        - link "Wallpaper" [ref=e12] [cursor=pointer]:
+          - /url: /wallpaper
+        - link "About" [ref=e13] [cursor=pointer]:
+          - /url: /about
+        - link "Subscribe" [ref=e14] [cursor=pointer]:
+          - /url: "#newsletter"
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - paragraph [ref=e18]: • Maximalist Home Decor
+        - heading "Bold Rooms, Big Pattern, Zero Boring Walls." [level=1] [ref=e19]
+        - paragraph [ref=e20]: Explore maximalist home decor, from striped ceilings to jewel-tone living rooms.
+        - generic [ref=e21]:
+          - link "Browse Room Ideas" [ref=e22] [cursor=pointer]:
+            - /url: "#rooms"
+          - link "Start with striped ceilings →" [ref=e23] [cursor=pointer]:
+            - /url: /striped-ceilings
+      - img "Blue velvet sofa and red cushions beneath a gold-framed gallery wall in an emerald living room" [ref=e24]
+    - region "Browse by room" [ref=e25]:
+      - link "Living Room 0 guides →" [ref=e26] [cursor=pointer]:
+        - /url: /living-room
+        - heading "Living Room" [level=2] [ref=e27]
+        - generic [ref=e28]: 0 guides →
+      - link "Bedroom 0 guides →" [ref=e29] [cursor=pointer]:
+        - /url: /bedroom
+        - heading "Bedroom" [level=2] [ref=e30]
+        - generic [ref=e31]: 0 guides →
+      - link "Nursery 0 guides →" [ref=e32] [cursor=pointer]:
+        - /url: /nursery
+        - heading "Nursery" [level=2] [ref=e33]
+        - generic [ref=e34]: 0 guides →
+      - link "Striped Ceilings 0 guides →" [ref=e35] [cursor=pointer]:
+        - /url: /striped-ceilings
+        - heading "Striped Ceilings" [level=2] [ref=e36]
+        - generic [ref=e37]: 0 guides →
+      - link "Wallpaper 0 guides →" [ref=e38] [cursor=pointer]:
+        - /url: /wallpaper
+        - heading "Wallpaper" [level=2] [ref=e39]
+        - generic [ref=e40]: 0 guides →
+    - generic [ref=e41]:
+      - paragraph [ref=e42]: • Latest
+      - heading "Fresh From the Blog" [level=2] [ref=e43]
+      - link "View All Ideas" [ref=e44] [cursor=pointer]:
+        - /url: /guides
+  - contentinfo [ref=e45]:
+    - generic [ref=e47]:
+      - heading "Get one bold room idea in your inbox, every week." [level=2] [ref=e48]
+      - paragraph [ref=e49]: Newsletter signup is currently closed.
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - link "FunHaus home" [ref=e53] [cursor=pointer]:
+          - /url: /
+          - text: FunHaus
+        - paragraph [ref=e54]: Maximalist home decor, room by room.
+        - link "Pinterest ↗" [ref=e55] [cursor=pointer]:
+          - /url: https://www.pinterest.com/funhausdecorideas/
+      - generic [ref=e56]:
+        - heading "Shop by Room" [level=2] [ref=e57]
+        - link "Living Room" [ref=e58] [cursor=pointer]:
+          - /url: /living-room
+        - link "Bedroom" [ref=e59] [cursor=pointer]:
+          - /url: /bedroom
+        - link "Nursery" [ref=e60] [cursor=pointer]:
+          - /url: /nursery
+        - link "Striped Ceilings" [ref=e61] [cursor=pointer]:
+          - /url: /striped-ceilings
+        - link "Wallpaper" [ref=e62] [cursor=pointer]:
+          - /url: /wallpaper
+      - generic [ref=e63]:
+        - heading "Guides" [level=2] [ref=e64]
+        - link "All Guides" [ref=e65] [cursor=pointer]:
+          - /url: /guides
+      - generic [ref=e66]:
+        - heading "FunHaus" [level=2] [ref=e67]
+        - link "About" [ref=e68] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e69] [cursor=pointer]:
+          - /url: /contact
+        - link "Privacy Policy" [ref=e70] [cursor=pointer]:
+          - /url: /privacy
+        - link "Affiliate Disclosure" [ref=e71] [cursor=pointer]:
+          - /url: /disclosure
+    - generic [ref=e72]: © 2026 FunHaus Decor Ideas. All rights reserved.
+  - alert [ref=e74]

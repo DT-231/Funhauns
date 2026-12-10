@@ -1,0 +1,23 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.pnpm-store/
+test-results/
+playwright-report/
+.lighthouseci/
+public/admin/vendor/
+
+# Prompts & AI rules
+prompts/
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.cursor/
+.windsurfrules
+.clinerules
+.claude/
+.agent/
+.agents/
+.gemini/

@@ -1,0 +1,87 @@
+backend:
+  name: github
+  branch: main
+  auth_endpoint: api/cms/auth
+publish_mode: simple
+media_folder: public/images
+public_folder: /images
+collections:
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: content/guides
+    extension: mdx
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    slug_collision: reject
+    summary: "{{title}}"
+    preview_path: "guides/{{fields.slug}}"
+    fields:
+      - {
+          label: Title,
+          name: title,
+          widget: string,
+          pattern: ["^.{1,99}$", "Use 1–99 characters."],
+        }
+      - {
+          label: Slug,
+          name: slug,
+          widget: string,
+          pattern:
+            [
+              "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "Use lowercase letters, numbers and single hyphens.",
+            ],
+        }
+      - {
+          label: Room,
+          name: room,
+          widget: select,
+          options: [Living Room, Bedroom, Nursery, Striped Ceilings, Wallpaper],
+        }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          format: YYYY-MM-DD,
+          date_format: YYYY-MM-DD,
+          time_format: false,
+        }
+      - {
+          label: Read time (minutes),
+          name: readTime,
+          widget: number,
+          value_type: int,
+          min: 1,
+          max: 30,
+        }
+      - label: Hero image
+        name: heroImage
+        widget: image
+        media_library: { config: { max_file_size: 299999 } }
+        choose_url: false
+        pattern:
+          [
+            '^[a-z0-9]+(?:-[a-z0-9]+)*\.jpg$',
+            "Choose a lowercase, hyphenated JPG from the media library.",
+          ]
+        hint: Before uploading, compress your JPG to under 300 KB and name it for the subject, e.g. teal-velvet-sofa-gallery-wall.jpg.
+      - { label: Hero alt text, name: heroAlt, widget: string }
+      - { label: Excerpt, name: excerpt, widget: text }
+      - { label: Keywords, name: keywords, widget: list, min: 1 }
+      - {
+          label: Affiliate article,
+          name: affiliate,
+          widget: boolean,
+          default: false,
+          hint: Enable only after Amazon approval.,
+        }
+      - {
+          label: Body,
+          name: body,
+          widget: markdown,
+          hint: Upload inline images to the same media library using the JPG naming and size rules.,
+        }

@@ -1,0 +1,619 @@
+FUNHAUS DESIGN SYSTEM — v1.0 (09/12/2026)
+File 1 trong 2 file. File này là hệ thống thiết kế (design system) của web
+FunHaus: chỉ trả lời câu hỏi "nhìn như nào" — màu, chữ, khoảng cách, hình khối,
+chuyển động, giọng văn và từng component trông ra sao.
+File 2 là yêu cầu website: FUNHAUS_WEBSITE_REQUIREMENTS_20261209.md — trả lời
+"làm cái gì": web có trang nào, mỗi trang gồm section nào, nội dung bài nào,
+công nghệ gì, deploy ra sao, checklist nghiệm thu. Khi 2 file mâu thuẫn, file
+này thắng về hình thức, file kia thắng về nội dung và cấu trúc trang.
+Nguồn: gộp từ 2 bản trích design system của domino.com (bản Stitch đã chuẩn
+hoá + bản tool trích số đo thật trên web — 2 bản khớp nhau, không mâu thuẫn),
+chỉnh cho đúng thương hiệu FunHaus + đúng mục đích web (blog nội thất
+maximalist kiếm tiền bằng Amazon Associates).
+Tham chiếu chéo: các mục §9 (từng trang) và §11–§15 nằm ở file Yêu cầu; các mục
+§10 (component) nằm ở file này.
+0. NGUYÊN TẮC — COPY DOMINO, ĐỔI MÀU FUNHAUS
+Sao chép cấu trúc Domino, không sao chép thương hiệu Domino. Lấy khung:
+   nền trắng, typography serif sắc nét, ảnh lớn, dải màu phẳng (color-blocked),
+   không bóng đổ, layout tạp chí 12 cột. Không lấy màu/ logo/ tên Domino.
+FunHaus là maximalist, Domino là minimalist editorial. Web mình được
+   phép "ồn" hơn Domino ở đúng 2 chỗ: (a) màu thương hiệu đỏ/kem/navy đậm hơn,
+   (b) ảnh pin 2:3 nhiều màu. Còn lại giữ kỷ luật của Domino: khoảng trắng rộng,
+   1 font serif + 1 font sans, không quá 3 màu trên 1 màn hình.
+Mobile-first. Traffic từ Pinterest gần như toàn mobile. Mọi trang phải
+   đẹp ở 390px trước, rồi mới mở rộng lên desktop.
+Tốc độ là tính năng. Không video nền, không carousel tự chạy, không
+   thư viện animation nặng. Mục tiêu: LCP < 2.5s trên mobile 4G.
+Mọi nút mua hàng đều là nút đỏ FunHaus. Nút biên tập (đọc bài, đăng ký)
+   màu đen mực. Không dùng chung 1 màu cho 2 loại hành động.
+
+2. BẢNG MÀU — GỘP DOMINO + FUNHAUS
+2.1. Quyết định màu (quan trọng nhất)
+Domino dùng trắng + đen mực + sage + blush + oxblood. FunHaus có sẵn bộ nhận
+diện: đỏ #C1272D, kem #F3E9D2, navy #14213D (khớp logo Pinterest: sọc đỏ/kem,
+vòng tròn navy, chữ F trắng).
+Cách gộp — giữ TẤT CẢ màu Domino, chèn màu FunHaus vào đúng vai trò:
+Màu
+Hex
+Nguồn
+Vai trò trong web FunHaus
+funhaus-red
+#C1272D
+FunHaus
+Màu thương hiệu chính. Logo, kicker, link hover, nút "Check Price on Amazon", badge "Best Pick". Thay oxblood làm màu nhấn nóng
+funhaus-cream
+#F3E9D2
+FunHaus
+Nền khối ấm (thay #F7F3F2 ở một số section), nền card sản phẩm
+funhaus-navy
+#14213D
+FunHaus
+Khối tối thay cho đen ở footer phụ / section "About", chữ trắng trên nền này
+ink-black
+#1E1E1E
+Domino
+Nút CTA chính, chữ tiêu đề, viền tương phản cao. Nút "Subscribe", "Read More"
+oxblood
+#642625
+Domino
+Mảng nền biên tập đỏ đậm (hero phụ, banner chuyên mục), chữ trắng #FFFFFF
+sage-green
+#9BBB84
+Domino
+Nền footer chính + dải chuyên mục, chữ #1E1E1E trên nền này
+dusty-blush
+#D9BBCB
+Domino
+Thanh thông báo trên cùng (announcement bar), highlight nhẹ, chữ #1E1E1E
+white
+#FFFFFF
+Domino
+Nền trang chính
+Quy tắc dùng màu (bắt buộc):
+Mỗi màn hình tối đa 3 màu nhấn (không tính trắng/đen/chữ). Ví dụ trang chủ:
+  trắng + đỏ FunHaus + sage. Trang bài: trắng + đỏ + kem.
+Nút mua (Amazon) LUÔN đỏ #C1272D, chữ trắng. Nút biên tập LUÔN đen #1E1E1E,
+  chữ trắng. Không đảo ngược, không dùng sage/blush làm nền nút.
+Chữ trên nền sage/blush/cream LUÔN #1E1E1E. Chữ trên nền đỏ/navy/oxblood/
+  đen LUÔN #FFFFFF. (Sage + chữ đen đạt WCAG AA; blush + chữ đen đạt AA.)
+2.2. Semantic Tokens — Light Mode (mặc định)
+Token
+Hex
+Dùng cho
+background / surface
+#FFFFFF
+Nền trang chính
+on-background / on-surface
+#212529
+Chữ tiêu đề & nội dung chính
+on-surface-variant
+#444748
+Chữ phụ, mô tả ngắn, metadata (ngày đăng, thời gian đọc)
+surface-container-low
+#F7F3F2
+Nền thẻ / khối thông tin nhẹ
+surface-container
+#F1EDEC
+Nền phân vùng phụ
+surface-container-high
+#EBE7E6
+Nền khung ảnh chờ / container
+funhaus-cream-surface
+#F3E9D2
+Nền khối ấm (section xen kẽ, card sản phẩm)
+primary
+#1E1E1E
+Màu hành động chính (nút, link nhấn)
+on-primary
+#FFFFFF
+Chữ trên nền primary
+commerce
+#C1272D
+Nút mua Amazon, badge, link mua
+on-commerce
+#FFFFFF
+Chữ trên nền commerce
+secondary
+#4A6638
+Xanh lá đậm, đạt WCAG AA (dùng cho text nhấn xanh)
+secondary-container
+#9BBB84
+Nền Sage Green (footer, dải chuyên mục)
+tertiary-container
+#D9BBCB
+Nền Dusty Blush (announcement bar)
+dark-section
+#14213D
+Nền navy (footer phụ, section About)
+editorial-deep
+#642625
+Nền oxblood (banner biên tập)
+outline
+#747878
+Viền input, control
+outline-variant
+#D4D4D4
+Đường kẻ phân cách mảnh 1px
+error
+#BA1A1A
+Trạng thái lỗi
+2.3. Semantic Tokens — Dark Mode (làm sau light mode, v1 có thể bỏ qua)
+Token
+Hex
+Ghi chú
+background / surface
+#141313
+Nền tối
+on-background / on-surface
+#E5E2E1
+Chữ chính trên nền tối
+on-surface-variant
+#C4C7C7
+Chữ phụ trên nền tối
+primary
+#E5E2E1
+Nút / nhấn chính
+on-primary
+#1E1E1E
+Chữ trên primary
+commerce
+#E5484D
+Đỏ sáng hơn để đủ tương phản trên nền tối
+secondary
+#B0D097
+Xanh sage sáng cho nền tối
+tertiary
+#DCBECE
+Hồng phấn sáng cho nền tối
+outline-variant
+#444748
+Đường kẻ phân cách
+V1 chỉ cần Light Mode hoàn chỉnh. Dark Mode làm sau khi web chạy, không chặn
+việc nộp Amazon.
+
+3. TYPOGRAPHY
+Domino gốc dùng Feature Display Web (serif) + Plain (sans) — cả 2 đều là
+font thương mại, không có trên Google Fonts, không mua. Thay bằng cặp Google
+Fonts tương đương gần nhất về cấu trúc và tỷ lệ (theo bản Stitch):
+Vai trò
+Font
+Google Fonts
+Dùng cho
+Headline / Display
+Playfair Display
+Playfair Display
+Tiêu đề bài, tiêu đề section, hero
+Body / UI
+Instrument Sans
+Instrument Sans
+Nội dung, nút, menu, form
+Monospace / Label
+Spline Sans Mono
+Spline Sans Mono
+Kicker chuyên mục, nhãn nhỏ, metadata
+3.1. Type Scale (kích thước thật trích từ Domino, đã map sang Playfair)
+Token
+Font
+Desktop
+Mobile
+Weight
+Line Height
+Letter Spacing
+Dùng cho
+display-lg
+Playfair
+48px
+32px
+400
+48px
+-0.5px
+Tiêu đề hero trang chủ
+headline-lg
+Playfair
+36px
+28px
+400
+44px
+-0.25px
+Tiêu đề bài viết (H1)
+headline-md
+Playfair
+24px
+24px
+400
+30px
+0px
+Tiêu đề section (H2)
+title-lg
+Playfair
+20px
+20px
+400
+28px
+0.1px
+Tiêu đề card bài viết
+title-md
+Instrument Sans
+16px
+16px
+500
+24px
+0px
+Tiêu đề nhỏ, tên sản phẩm
+body-lg
+Instrument Sans
+16px
+16px
+400
+24px
+0px
+Nội dung bài viết
+body-md
+Instrument Sans
+14px
+14px
+400
+20px
+0px
+Mô tả card, chú thích
+label-lg
+Instrument Sans
+14px
+14px
+500
+18px
+0.1px
+Nhãn nút, nhãn form
+label-md
+Instrument Sans
+12px
+12px
+500
+16px
+0.2px
+Metadata, tag
+label-sm
+Instrument Sans
+11px
+11px
+500
+14px
+0.3px
+Kicker nhỏ, chú thích ảnh
+mono-md
+Spline Sans Mono
+13px
+13px
+400
+18px
+0px
+Kicker chuyên mục, số thứ tự
+Quy tắc chữ:
+Tiêu đề bài viết, menu, tên chuyên mục: Title Case (viết hoa chữ cái đầu
+  mỗi từ quan trọng). Ví dụ: "Striped Ceiling Bedroom Ideas".
+Đoạn mô tả, nội dung, form: Sentence case (chỉ viết hoa đầu câu).
+Kicker chuyên mục: đặt phía trên tiêu đề, có dấu chấm tròn hoặc nhãn nhỏ.
+  Ví dụ: • LIVING ROOM (mono, uppercase, màu funhaus-red, letter-spacing 0.3px).
+Không dùng quá 2 font trên 1 trang (Playfair + Instrument Sans; mono chỉ cho
+  kicker/label, không dùng làm nội dung dài).
+Nội dung bài viết: body-lg, đoạn văn cách nhau 16px, tối đa 75 ký tự/dòng
+  (giới hạn chiều rộng cột nội dung ~680px trên desktop).
+
+4. BỐ CỤC & KHOẢNG CÁCH (LAYOUT & SPACING)
+Desktop: lưới 12 cột, max-width: 1320px, căn giữa. Hero chia bất đối
+  xứng 50/50 (tiêu đề serif bên trái, ảnh tràn lề bên phải).
+Tablet (768px): lưới 8 cột.
+Mobile (390px): lưới 4 cột fluid, lề trang 16px.
+Breakpoints (theo số đo thật trên domino.com): 1536px, 1280px, 1024px,
+  768px, 640px, 426px, 400px, 320px. Dùng chuẩn Tailwind: `sm 640 / md 768 /
+  lg 1024 / xl 1280 / 2xl 1536`, cộng thêm xử lý riêng cho màn rất nhỏ (320–400px).
+Token
+Giá trị
+Công dụng
+gutter-xs
+4px
+Khoảng cách siêu nhỏ (giữa kicker và tiêu đề)
+gutter-sm
+8px
+Khoảng cách trong component nhỏ
+gutter-md
+16px
+Padding nội bộ card / form; lề trang mobile
+gutter-lg
+24px
+Khoảng cách cột chuẩn & lề trang desktop
+gutter-xl
+32px
+Khoảng cách cột rộng trên desktop
+section
+48px
+Khoảng cách giữa các section
+section-lg
+64px
+Khoảng cách giữa các chuyên mục lớn
+Hệ spacing cơ sở
+8px
+Mọi khoảng cách là bội số của 4px (3, 4, 8, 12, 15, 16, 20, 24, 32, 40, 48, 64)
+
+5. ĐỘ NỔI & HÌNH KHỐI (ELEVATION & SHAPES)
+Hoàn toàn phẳng (Flat & Shadowless). Không dùng box-shadow, không hiệu
+  ứng kính mờ (backdrop-blur). Phân tầng thị giác bằng khoảng trắng rộng,
+  đường kẻ mảnh 1px (#D4D4D4) và các dải màu nền phẳng. (Cả 2 bản trích đều
+  xác nhận: shadows = 0.)
+Bo góc (Border Radius):
+0px — mặc định: nút CTA chính, ảnh, banner, card. (Domino dùng 0px cho
+    hầu hết mọi thứ — đây là dấu hiệu nhận biết phong cách.)
+4px — chỉ dùng nhẹ cho ô nhập liệu (input) và nút phụ.
+8px (lg) và 9999px (full) — dùng hạn chế: avatar tròn, badge tròn.
+
+6. CHUYỂN ĐỘNG (MOTION)
+Lấy từ số đo thật trên domino.com + chuẩn hoá của Stitch. Nguyên tắc: chuyển
+động phải nhanh, nhẹ, gần như vô hình — người đọc cảm thấy mượt chứ không
+nhận ra có animation.
+Token
+Duration
+Easing
+Mục đích
+state-change
+150ms
+ease-out
+Hover nút, gạch chân tiêu đề card, focus input
+surface-enter
+250ms
+cubic-bezier(0.2, 0, 0, 1)
+Mở drawer, modal, dropdown menu
+surface-exit
+180ms
+cubic-bezier(0.3, 0, 1, 1)
+Đóng drawer, modal
+link-hover
+300ms
+ease
+Đổi màu link / nút (color, background-color, border-color)
+hero-enter
+500ms
+ease
+Ảnh hero hiện dần khi load trang
+Quy tắc motion chi tiết:
+Hover link: đổi màu trong 300ms + gạch chân xuất hiện (underline). Hover
+  tiêu đề card: gạch chân 150ms ease-out.
+Hover nút chính: nền đậm hơn 10% (đen #1E1E1E → #000000; đỏ #C1272D →
+  #A01E24), không đổi kích thước, không nhảy layout.
+Hover ảnh card: ảnh zoom nhẹ scale(1.03) trong 300ms, khung ảnh `overflow:
+  hidden` để ảnh không tràn. Không zoom chữ.
+Scroll reveal: section hiện dần (opacity 0 → 1 + translateY 16px → 0) trong
+  500ms khi vào viewport (IntersectionObserver, chỉ chạy 1 lần). Tắt hoàn toàn
+  khi user bật prefers-reduced-motion.
+Cấm: carousel tự chạy, parallax, animation lặp vô hạn, hiệu ứng nảy
+  (bounce), loading spinner quay lâu. Menu mobile mở/đóng 250ms/180ms theo bảng.
+Không dùng thư viện animation nặng (framer-motion chỉ dùng nếu thật cần, và
+  chỉ cho reveal; mặc định dùng CSS transition + IntersectionObserver là đủ).
+
+7. GIỌNG VĂN & NỘI DUNG (VOICE & CONTENT)
+Giọng điệu: Am hiểu thiết kế, hóm hỉnh nhẹ, ấm áp và có gu; tránh ngôn từ
+  hành chính cứng nhắc. Viết cho độc giả Mỹ yêu nhà cửa, không viết kiểu catalogue.
+Kicker chuyên mục: phía trên tiêu đề, dạng • LIVING ROOM (mono,
+  uppercase, đỏ FunHaus).
+Tiêu đề bài: Title Case, dưới 100 ký tự, từ khóa lên đầu.
+  Ví dụ: "Striped Ceiling Bedroom Ideas: 15 Bold Looks".
+Mô tả ngắn (excerpt): 1–2 câu, Sentence case, có CTA mềm ("Save this idea…").
+Không bịa: không ghi giá cố định, không ghi số sao/review nếu chưa kiểm
+  chứng, không ghi "best seller" nếu không có nguồn. Mọi con số sản phẩm phải
+  lấy từ trang Amazon thật (do DT kiểm trên máy của DT).
+Ngôn ngữ web: toàn bộ tiếng Anh (Mỹ). Không có tiếng Việt trên web.
+
+8. KHUNG CHUNG — HEADER, NAV, FOOTER (ÁP CHO MỌI TRANG)
+Sao chép cấu trúc Domino, đổi màu/ nội dung sang FunHaus.
+8.1. Announcement bar (thanh thông báo trên cùng)
+Nền dusty-blush #D9BBCB, chữ #1E1E1E, label-md (12px, 500).
+Nội dung (đổi theo mùa, 1 dòng, căn giữa): ví dụ
+  "New: 15 Striped Ceiling Bedroom Ideas — fresh on the blog".
+Có nút đóng (×) ở góc phải; đóng rồi thì không hiện lại trong phiên đó.
+Mobile: chữ 11px, không xuống 2 dòng (rút ngắn text trên mobile).
+8.2. Header
+Nền trắng, viền dưới 1px solid #D4D4D4, sticky khi cuộn (giữ lại trên đầu).
+Bố cục desktop (3 phần): logo trái — menu giữa — nút Search (icon) + nút
+  Subscribe phải. Logo: chữ "FunHaus" bằng Playfair 28px, chữ "Fun" màu
+  funhaus-red, chữ "Haus" màu #1E1E1E; kèm icon sọc đỏ/kem nhỏ (lấy từ logo
+  Pinterest: vòng tròn navy, chữ F trắng — dùng làm favicon + logo mark 32x32).
+Menu chính (Instrument Sans, 14px, 500, Title Case): **Living Room |
+  Bedroom | Nursery | Striped Ceilings | Wallpaper | About**.
+  Mỗi mục là 1 trang chuyên mục (xem file Yêu cầu §9.2). Hover: gạch chân đỏ 150ms.
+Nút Subscribe: nền #1E1E1E, chữ trắng, cao 52px (số đo thật Domino),
+  padding 12px 24px, radius 0px. Bấm → cuộn xuống khối newsletter ở footer
+  (v1 không cần trang subscribe riêng).
+Mobile (≤768px): logo trái, icon hamburger phải. Bấm hamburger → drawer
+  trượt từ phải, nền trắng, menu dọc + nút Subscribe, đóng 250ms/180ms (§6).
+  Không dùng menu xổ xuống (dropdown) trên mobile.
+8.3. Footer
+Phần 1 — Newsletter (nền funhaus-cream #F3E9D2): tiêu đề Playfair
+  24px "Get one bold room idea in your inbox, every week." + ô email + nút
+  đen "Subscribe". Input: cao 42px, padding 8px 12px, viền 1px solid #6B7280,
+  radius 4px, nền trắng, chữ #212529. Focus: viền đen #000000. (Số đo thật
+  Domino: input 42px, nút 52px.)
+Phần 2 — Footer chính (nền sage-green #9BBB84, chữ #1E1E1E):
+  4 cột: (1) logo + mô tả ngắn 1 câu + icon Pinterest (link tới
+  pinterest.com/funhausdecorideas); (2) "Shop by Room" (5 link chuyên mục);
+  (3) "Guides" (link 3–4 bài hướng dẫn mới nhất); (4) "FunHaus" (About,
+  Contact, Privacy Policy, Affiliate Disclosure).
+Phần 3 — Footer đáy (nền funhaus-navy #14213D, chữ trắng, 12px):
+  "© 2026 FunHaus Decor Ideas. All rights reserved." + dòng disclosure ngắn:
+  "As an Amazon Associate, FunHaus earns from qualifying purchases." +
+  link Privacy / Disclosure.
+Mobile: các cột xếp dọc, newsletter lên đầu.
+
+10. THƯ VIỆN COMPONENT (CHI TIẾT TỪNG CÁI)
+10.1. Button
+Biến thể
+Nền
+Chữ
+Cao
+Padding
+Radius
+Dùng cho
+primary
+#1E1E1E
+#FFFFFF
+52px
+12px 24px
+0px
+Đọc bài, Subscribe, gửi form
+commerce
+#C1272D
+#FFFFFF
+52px
+12px 24px
+0px
+Check Price on Amazon
+secondary
+transparent
+#1E1E1E
+52px
+12px 24px
+0px, viền 1px solid #1E1E1E
+View All, nút phụ
+small
+như trên
+như trên
+40px
+8px 16px
+0px
+Nút trong card
+Hover: nền đậm hơn 10% trong 150ms ease-out (§6). Focus: outline 2px
+#1E1E1E offset 2px (cho bàn phím). Disabled: opacity 50%, không bấm được.
+Chữ nút: Instrument Sans 14px, 500, Sentence case ("Check Price on Amazon",
+không viết hoa toàn bộ).
+10.2. Article Card (thẻ bài viết)
+Ảnh 1000x1500 (tỉ lệ 2:3, giống pin), không bo góc, hover zoom 1.03 (§6).
+Kicker • PHÒNG (mono 11px, đỏ) + tiêu đề Playfair 20px (2 dòng tối đa,
+  quá thì cắt "...") + mô tả body-md 2 dòng + metadata mono 12px
+  (ngày • 5 min read).
+Toàn bộ card là 1 link tới bài. Hover: gạch chân tiêu đề (150ms).
+Nền trắng, không bóng, phân cách bằng khoảng trắng (không viền card).
+10.3. Product Card (thẻ sản phẩm — chỉ sau khi duyệt)
+Nền funhaus-cream #F3E9D2, padding 24px, radius 0px.
+Ảnh sản phẩm (từ Amazon hoặc ảnh tự chụp, không lấy ảnh có watermark).
+Tên sản phẩm (Instrument Sans 16px, 500) + sao + số review
+  (ví dụ "4.6 ★ (3,443 reviews)" — số phải đúng trang Amazon tại thời điểm viết).
+2–3 dòng "Why we like it" (body-md).
+Nút commerce đỏ "Check Price on Amazon" (mở tab mới, `rel="sponsored
+  nofollow noopener"`).
+Dòng disclosure nhỏ dưới nút: "As an Amazon Associate, we earn from
+  qualifying purchases." (11px, #444748).
+Không ghi giá. Giá Amazon thay đổi theo giờ; ghi giá là thông tin sai.
+10.4. Shop the Look (module mua sắm theo phòng)
+Tiêu đề section Playfair 24px "Shop the Look" + kicker • SHOP.
+Lưới 2–4 Product Card (§10.3) theo phòng của bài/trang.
+Chỉ hiện khi đã có link affiliate hợp lệ. Trước khi duyệt: ẨN.
+10.5. Kicker / Tag / Breadcrumb
+Kicker: Spline Sans Mono 13px, uppercase, letter-spacing 0.3px, màu
+  funhaus-red, có dấu • phía trước.
+Tag chip: viền 1px solid #D4D4D4, padding 4px 12px, radius 9999px,
+  Instrument Sans 12px 500, chữ #212529. Dùng cho tag bài (ví dụ "Striped
+  Ceiling", "Nursery").
+Breadcrumb: mono 12px, màu #444748, phân cách bằng /, trang hiện tại
+  không link, màu #212529.
+10.6. FAQ Accordion
+Mỗi câu hỏi: 1 hàng, tiêu đề Instrument Sans 16px 500 + icon + phải.
+  Bấm → mở đáp án (body-md) trong 250ms, icon đổi thành −.
+Chỉ mở 1 câu tại 1 thời điểm. Viền dưới 1px solid #D4D4D4 giữa các câu.
+Nội dung FAQ phải trả lời thật (không nhồi từ khóa vô nghĩa).
+10.7. Comparison Table (bảng so sánh — bài tiền)
+Bảng trắng, header nền #1E1E1E chữ trắng (Instrument Sans 14px 500).
+Hàng xen kẽ trắng / #F7F3F2. Viền 1px solid #D4D4D4.
+Cột đầu (tiêu chí) in đậm. Mobile: bảng cuộn ngang (không bẻ cột).
+Hàng cuối: nút commerce "Check Price" cho mỗi cột.
+10.8. Newsletter Form
+Như §8.3 phần 1. Input 42px + nút đen 52px, cùng 1 hàng trên desktop,
+  xếp dọc trên mobile. Lỗi: viền đỏ #BA1A1A + text lỗi 12px đỏ.
+  Thành công: thay form bằng "You're in! Check your inbox."
+10.9. Image (quy tắc ảnh chung)
+Ảnh bài: JPG, tỉ lệ 2:3 (1000x1500) tái dùng từ ảnh pin; hero trang chủ có
+  thể crop 3:2. Nén < 300 KB/ảnh trước khi commit.
+next/image với loading="lazy" cho ảnh dưới màn hình đầu; ảnh hero
+  priority (load ngay). Luôn có alt mô tả đúng nghĩa đen của ảnh
+  (lấy từ alt text của pin).
+Ảnh AI: không ghi đè chữ lên ảnh, không chèn logo giả. Trang About ghi rõ
+  ảnh minh hoạ được tạo bằng AI.
+
+PHỤ LỤC — BẢNG MAP DOMINO → FUNHAUS (CÁI GÌ GIỮ, CÁI GÌ ĐỔI)
+Hạng mục
+Domino (gốc)
+FunHaus (bản này)
+Lý do đổi / giữ
+Nền trang
+Trắng #FFFFFF
+Giữ nguyên
+Editorial sạch, ảnh nổi
+Chữ + nút chính
+Đen mực #1E1E1E
+Giữ nguyên
+Tương phản cao, số đo thật
+Font serif
+Feature Display (mua)
+Playfair Display (free)
+Gần nhất về cấu trúc, miễn phí
+Font sans
+Plain (mua)
+Instrument Sans (free)
+Tương đương Neo-Grotesque, miễn phí
+Font mono
+—
+Spline Sans Mono (free)
+Thêm cho kicker/label
+Màu nhấn nóng
+Oxblood #642625
+Thêm funhaus-red #C1272D làm nhấn chính; oxblood giữ làm khối biên tập đậm
+Đỏ FunHaus là thương hiệu (logo, pin); oxblood tối hơn, hợp khối nền
+Màu nền ấm
+#F7F3F2
+Thêm funhaus-cream #F3E9D2
+Kem FunHaus ấm hơn, khớp pin
+Màu khối tối
+Đen
+Thêm funhaus-navy #14213D
+Navy là màu logo, mềm hơn đen tuyền
+Footer
+Sage #9BBB84
+Giữ nguyên
+Dấu hiệu nhận biết Domino, đẹp + lạ
+Announcement bar
+Blush #D9BBCB
+Giữ nguyên
+Nhẹ, không tranh với ảnh
+Bo góc
+0px (chủ yếu)
+Giữ nguyên
+Dấu hiệu phong cách Domino
+Bóng đổ
+0 (không có)
+Giữ nguyên
+Flat editorial
+Nút
+52px, đen, radius 0
+Giữ + thêm nút đỏ cho mua hàng
+Domino không có thương mại; web mình cần phân biệt nút mua
+Hero
+50/50 bất đối xứng
+Giữ nguyên
+Cấu trúc tạp chí
+Bài tiền / Shop the Look
+Không có
+Thêm mới (file Yêu cầu §9.4, §10.3–10.4, §10.7)
+Mục đích kiếm tiền của web
+Tech
+WordPress + jQuery + Tailwind
+Next.js SSG + Tailwind, Vercel free
+WordPress tốn host; Next.js tĩnh rẻ + nhanh + DT đã chọn Vercel
+
+*File này là spec duy nhất cần đưa cho AI build web. Bài viết chi tiết (nội
+dung từng bài) nằm trong spec web Next.js/Vercel ngày 20/11/2026
+(NEXTJS_VERCEL_WEBSITE_SPEC_20261120.md) — 2 file đọc cùng nhau, file này
+quyết định "nhìn như nào", file kia quyết định "viết bài nào". Khi 2 file
+mâu thuẫn, file này (design system) thắng về hình thức, file kia thắng về
+nội dung bài.*
+
+*File này là design system duy nhất cần dùng. Mọi quyết định về hình thức lấy
+ở đây. Nội dung bài viết chi tiết nằm trong spec web Next.js/Vercel ngày
+20/11/2026 (NEXTJS_VERCEL_WEBSITE_SPEC_20261120.md) và file Yêu cầu
+(FUNHAUS_WEBSITE_REQUIREMENTS_20261209.md).*

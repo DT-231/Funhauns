@@ -1,0 +1,132 @@
+[
+  {
+    "id": "T01",
+    "name": "setup",
+    "dependsOn": [],
+    "status": "done"
+  },
+  {
+    "id": "T02",
+    "name": "test-infra",
+    "dependsOn": [
+      "T01"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T03",
+    "name": "tokens",
+    "dependsOn": [
+      "T01",
+      "T02"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T04",
+    "name": "content",
+    "dependsOn": [
+      "T01",
+      "T02"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T05",
+    "name": "shell",
+    "dependsOn": [
+      "T03",
+      "T04"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T06",
+    "name": "home",
+    "dependsOn": [
+      "T05"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T07",
+    "name": "categories",
+    "dependsOn": [
+      "T05"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T08",
+    "name": "article",
+    "dependsOn": [
+      "T04",
+      "T05"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T09",
+    "name": "static",
+    "dependsOn": [
+      "T05"
+    ],
+    "status": "done"
+  },
+  {
+    "id": "T10",
+    "name": "forms",
+    "dependsOn": [
+      "T05",
+      "T09"
+    ],
+    "status": "blocked"
+  },
+  {
+    "id": "T11",
+    "name": "content-release",
+    "dependsOn": [
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "status": "blocked"
+  },
+  {
+    "id": "T12",
+    "name": "seo",
+    "dependsOn": [
+      "T07",
+      "T08",
+      "T09",
+      "T11"
+    ],
+    "status": "blocked"
+  },
+  {
+    "id": "T13",
+    "name": "qa",
+    "dependsOn": [
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "status": "blocked"
+  },
+  {
+    "id": "T14",
+    "name": "deploy",
+    "dependsOn": [
+      "T13"
+    ],
+    "status": "blocked"
+  },
+  {
+    "id": "T15",
+    "name": "commerce",
+    "dependsOn": [
+      "T14"
+    ],
+    "status": "blocked"
+  }
+]

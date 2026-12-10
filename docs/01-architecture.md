@@ -1,0 +1,6 @@
+# Architecture
+Next.js App Router + TypeScript strict + Tailwind v4 + local trusted MDX (next-mdx-remote RSC or compatible compiler) + Zod. Server-only filesystem loader, static params, generateMetadata, notFound for unknown/unpublished slugs. Explicit five category routes reuse CategoryPage. /guides index added by D03. No runtime database. SSG build on Next runtime. Use next/font for three source fonts. Pin compatible stable versions and Node LTS in T01.
+## Boundaries
+app = routes/metadata/composition; components/ui = primitives; components/layout = global shell; features = domain-specific sections; lib/content = schema/load/query; lib/seo = metadata/schema; config = categories/site/flags. MDX content outside src; public images local. Do not import server-only loaders into client components. Validate duplicate slugs, category enum, dates, image existence, alt, readTime, affiliate status; reject invalid published content at build. Only published posts appear in navigation, sitemap and static params. Render MDX from trusted repo only; no arbitrary remote code.
+## Quality commands (implement T01/T02)
+pnpm lint; pnpm typecheck; pnpm test; pnpm build; pnpm test:e2e; pnpm test:visual; pnpm test:a11y; pnpm test:content; pnpm test:perf. CI uses frozen lockfile and production build for browser tests. Visual baseline owner-reviewed, never auto-updated in CI.

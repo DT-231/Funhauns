@@ -1,0 +1,374 @@
+FUNHAUS WEBSITE REQUIREMENTS — v1.0 (09/12/2026)
+File 2 trong 2 file. File này là yêu cầu website FunHaus: AI đọc file này
+để phân tích website và dựng task — chia task theo từng trang (§9), từng nhóm
+component, nội dung (§11), deploy (§14) và checklist nghiệm thu (§15). Xem gợi
+ý chia task ở §16 cuối file.
+File 1 là design system: FUNHAUS_DESIGN_SYSTEM_20261209.md — toàn bộ token
+màu, chữ, spacing, motion và spec từng component (nút, card, bảng so sánh…)
+nằm ở đó. File này không lặp lại token, chỉ tham chiếu theo số mục
+(ví dụ: "card bài viết theo DS §10.2", "nút mua theo DS §10.1").
+Mục đích web: blog tiếng Anh cho độc giả Mỹ, traffic chính từ Pinterest.
+9 bài hướng dẫn (traffic) trước, 1 bài tiền (money article, gắn link Amazon)
+SAU KHI Amazon duyệt. Không bán hàng trực tiếp, không giỏ hàng, không tài khoản.
+Sơ đồ trang (sitemap): / (Home) · /living-room · /bedroom ·
+/nursery · /striped-ceilings · /wallpaper · /guides/<slug> (9 bài
+traffic + 1 bài tiền sau duyệt) · /about · /contact · /privacy ·
+/disclosure · 404.
+1. CÔNG NGHỆ — HOST FREE TRÊN VERCEL
+Hạng mục
+Lựa chọn
+Vì sao
+Framework
+Next.js 15, App Router, SSG (Static Site Generation)
+Build ra file tĩnh, host free, nhanh, SEO tốt. Vercel là hãng làm ra Next.js nên build không cần plugin
+Hosting
+Vercel Hobby (free)
+Free: 100 GB băng thông/tháng, deploy tự động từ Git, SSL free, custom domain free. Đủ cho blog mới (lưu lượng đầu chỉ vài nghìn lượt/tháng)
+Ngôn ngữ
+TypeScript
+Bắt lỗi sớm, AI khác viết code ít sai hơn
+Styling
+Tailwind CSS 3
+Domino dùng Tailwind; token màu/spacing map thẳng vào tailwind.config
+Nội dung
+MDX + Decap CMS (git-based, free)
+Mỗi bài là 1 file .mdx trong repo, không database. Thêm/sửa bài qua /admin hoặc thêm file + git push, Vercel rebuild 1–2 phút
+Font
+Google Fonts (Playfair + Instrument Sans + Spline Sans Mono)
+Miễn phí, load từ Google, không cần mua font thương mại của Domino
+Ảnh
+File JPG trong public/images/, dùng next/image
+Không cần dịch vụ ảnh trả phí. Ảnh pin 1000x1500 tái sử dụng làm ảnh bài
+Form liên hệ
+Formspree (free tier) hoặc mailto:
+Không cần backend. Chỉ cần form liên hệ đơn giản
+Analytics
+Vercel Analytics (free tier) + Google Analytics 4
+Theo dõi traffic từ Pinterest
+Search nội bộ
+Không làm ở v1
+Tiết kiệm công; điều hướng theo phòng + bài liên quan là đủ
+Không dùng
+WordPress, database, server, giỏ hàng, đăng nhập
+Vượt nhu cầu, tốn tiền host, chậm
+Quy trình deploy: code trên GitHub (repo private) → nối Vercel → mỗi lần push
+lên nhánh main là Vercel tự build + deploy. Domain riêng (~$10–12/năm, mua ở
+Namecheap hoặc Porkbun) trỏ về Vercel. **Không dùng subdomain *.vercel.app
+để nộp Amazon** — Amazon cần domain riêng trông chuyên nghiệp.
+Giới hạn free cần biết: Vercel Hobby giới hạn 100 GB băng thông/tháng và
+build 6000 phút/tháng — blog tĩnh không bao giờ chạm tới. Ảnh để trong repo,
+mỗi ảnh < 300 KB (nén trước khi commit).
+
+9. TỪNG TRANG — CẤU TRÚC CHI TIẾT
+9.1. Trang chủ (Home) — /
+Mục đích: người từ Pinterest bấm vào thấy ngay "đây là blog nội thất
+maximalist", tìm được bài theo phòng trong 5 giây.
+Thứ tự section từ trên xuống (không đổi thứ tự):
+Hero (50/50 bất đối xứng): trái — kicker • MAXIMALIST HOME DECOR
+   (mono đỏ) + tiêu đề Playfair 48px "Bold Rooms, Big Pattern, Zero Boring
+   Walls." + mô tả 2 dòng + nút đen "Browse Room Ideas" (tới #rooms) + link
+   text "Start with striped ceilings →"; phải — ảnh hero 1000x1500 (dùng ảnh
+   pin đẹp nhất, ví dụ phòng khách maximalist), tràn lề phải, không bo góc.
+   Nền trắng. Mobile: ảnh lên trên, chữ xuống dưới.
+Dải chuyên mục (color-blocked): 5 ô theo phòng, mỗi ô 1 màu phẳng:
+   Living Room = funhaus-red (chữ trắng), Bedroom = sage-green (chữ đen),
+   Nursery = dusty-blush (chữ đen), Striped Ceilings = funhaus-navy
+   (chữ trắng), Wallpaper = oxblood (chữ trắng). Mỗi ô: tên phòng (Playfair
+   20px) + số bài + mũi tên →. Bấm vào tới trang chuyên mục.
+Latest Ideas (lưới bài mới nhất): tiêu đề section Playfair 24px
+   "Fresh From the Blog" + kicker • LATEST. Lưới 3 cột desktop / 1 cột
+   mobile, mỗi card theo DS §10.2. Hiển thị 6 bài mới nhất, nút "View All Ideas"
+   (đen) ở dưới.
+Feature — 1 bài nổi bật (nền funhaus-cream): ảnh lớn trái + kicker +
+   tiêu đề + mô tả + nút đen. Đổi bài nổi bật mỗi khi có bài mới.
+Shop the Look (chỉ hiện SAU KHI Amazon duyệt): xem §9.4. Trước khi
+   duyệt, section này ẨN hoàn toàn — không để khung trống, không để chữ
+   "coming soon".
+Newsletter (§8.3 phần 1) + Footer (§8.3 phần 2–3).
+9.2. Trang chuyên mục theo phòng (Room / Category) — /living-room, /bedroom, /nursery, /striped-ceilings, /wallpaper
+5 trang, cùng 1 khung, chỉ khác nội dung + màu nhấn:
+Trang
+Slug
+Màu nhấn section
+Board Pinterest tương ứng
+Living Room
+/living-room
+funhaus-red
+Maximalist Living Room
+Bedroom
+/bedroom
+sage-green
+(gộp FunHaus Decor bedroom)
+Nursery
+/nursery
+dusty-blush
+Circus Nursery
+Striped Ceilings
+/striped-ceilings
+funhaus-navy
+Striped Ceiling Ideas
+Wallpaper
+/wallpaper
+oxblood
+Bold Wallpaper & Fabric
+Cấu trúc mỗi trang:
+Breadcrumb: Home / Living Room (mono 12px, màu #444748, link Home).
+Header chuyên mục: kicker • LIVING ROOM + tiêu đề Playfair 36px
+   (ví dụ "Maximalist Living Room Ideas") + mô tả 2–3 câu (Sentence case).
+   Nền là dải màu nhấn của phòng (xem bảng), chữ trắng hoặc đen theo §2.1.
+Lưới bài thuộc phòng đó (card DS §10.2), 3 cột desktop. Hết bài thì hiện
+   "More ideas coming soon — follow us on Pinterest →" (link profile).
+Khối "Shop the Look" (chỉ sau khi duyệt, như §9.4).
+Newsletter + Footer.
+9.3. Trang bài viết hướng dẫn (Article) — /guides/<slug>
+Dùng cho 9 bài traffic (xem §12.1). Đây là trang quan trọng nhất cho SEO và
+cho Amazon duyệt (Amazon xem web có nội dung thật không).
+Breadcrumb: Home / Guides / [Tên bài].
+Kicker • <PHÒNG> + H1 Playfair 36px (tiêu đề bài, <100 ký tự, từ khóa
+   lên đầu) + metadata (mono 12px: ngày đăng • 5 min read • By FunHaus).
+Hero image: ảnh pin 1000x1500, hiển thị rộng cột nội dung, không bo góc,
+   có caption 11px (label-sm, màu #444748).
+Đoạn mở đầu (intro): 1 đoạn, body-lg, nêu vấn đề + hứa hẹn của bài.
+Mục lục (Table of Contents): box nền #F7F3F2, list link tới các H2
+   trong bài. Mobile: thu gọn thành nút "In this guide" (mở 250ms).
+Nội dung: H2 Playfair 24px, đoạn văn body-lg, ảnh minh hoạ xen kẽ mỗi
+   2–3 đoạn (dùng ảnh pin, caption đầy đủ). Mỗi H2 là 1 ý tưởng / 1 bước.
+   Không đoạn văn nào dài quá 4 dòng trên mobile.
+"How to Style" box: nền funhaus-cream, viền trái 4px funhaus-red,
+   3–5 gạch đầu dòng ngắn, thực hành được.
+FAQ (accordion, DS §10.6): 3–4 câu hỏi, H2 "Frequently Asked Questions".
+Bài liên quan (Related): 3 card bài khác cùng phòng (DS §10.2), tiêu đề
+   "More Ideas You'll Love".
+Disclosure (nếu bài có link Amazon — chỉ sau khi duyệt): dòng nhỏ
+    trên cùng của bài, trước H1: "As an Amazon Associate, FunHaus earns from
+    qualifying purchases. #affiliate" (xem §12.3).
+Newsletter + Footer.
+9.4. Trang bài tiền (Money Article) — /guides/best-red-striped-curtains (CHỈ SAU KHI AMAZON DUYỆT)
+Bài duy nhất gắn link Amazon. Khung giống §9.3, thêm các khối sau (theo
+Wirecutter — phần Domino không có, phải làm thêm):
+Nút "Check Price on Amazon" màu funhaus-red ngay dưới intro (trên cùng,
+   1 chạm trên mobile là tới Amazon) + lặp lại dưới mỗi sản phẩm.
+Product Card (DS §10.3) cho mỗi sản phẩm: ảnh, tên, sao + số review
+   (lấy đúng từ Amazon, do DT kiểm), 2–3 dòng "Why we like it", nút đỏ.
+   Chỉ dùng 4 sản phẩm đã kiểm chứng (xem §12.2). Không ghi giá cố định
+   (giá Amazon thay đổi; ghi giá là sai sau 1 ngày).
+Bảng so sánh (Comparison Table, DS §10.7): cột = sản phẩm, hàng = chất
+   liệu / kích thước / độ cản sáng / review. 1 dòng "Best for…" cho mỗi cột.
+Badge "Best Pick" (nền funhaus-red, chữ trắng, mono 11px) cho 1 sản phẩm.
+Disclosure đầy đủ ở đầu + cuối bài (§12.3). Không tự bấm link của mình,
+   không nhờ người nhà bấm.
+9.5. Trang About — /about
+Hero ngắn: kicker • ABOUT FUNHAUS + tiêu đề Playfair 36px "A Home That
+  Loves Color." + 2–3 đoạn: FunHaus là ai, làm gì (blog nội thất maximalist,
+  ý tưởng theo phòng, link Pinterest), cam kết (ảnh AI có ghi rõ AI-Modified,
+  link affiliate có disclosure).
+Khối màu: nền funhaus-navy, chữ trắng, 3 con số (số bài, số phòng, năm bắt đầu).
+Link tới Pinterest + Contact.
+9.6. Trang Contact — /contact
+Form: Tên, Email, Nội dung (textarea), nút đen "Send Message" (52px).
+  Gửi qua Formspree (free). Thông báo sau khi gửi: "Thanks! We'll get back
+  to you within a few days."
+Bên cạnh form: email liên hệ + link Pinterest. Không hiện địa chỉ nhà riêng,
+  không hiện số điện thoại cá nhân.
+9.7. Trang Privacy Policy — /privacy & Affiliate Disclosure — /disclosure
+Nội dung chữ thuần, body-lg, H2 Playfair 24px. Privacy: nêu rõ dùng
+  Google Analytics, cookie, không bán dữ liệu, liên hệ để yêu cầu xoá.
+  Disclosure: nêu rõ FunHaus tham gia Amazon Associates, nhận hoa hồng từ
+  mua hàng qua link mà không tăng giá cho người mua, link nào là affiliate
+  đều có ghi chú.
+2 trang này phải có trước khi nộp Amazon (Amazon kiểm tra).
+9.8. Trang 404
+Nền trắng, tiêu đề Playfair 48px "This Room Doesn't Exist (Yet)." + mô tả
+  1 dòng + nút đen "Back to Home" + 3 card bài mới nhất.
+
+11. NỘI DUNG — 9 BÀI TRAFFIC + 1 BÀI TIỀN
+11.1. Danh sách bài (viết theo đúng thứ tự này)
+Bài traffic viết trước, bài tiền viết SAU KHI Amazon duyệt:
+"15 Striped Ceiling Bedroom Ideas" — /guides/striped-ceiling-bedroom-ideas
+"Circus Nursery Ideas: Striped Wallpaper & Vintage Crib" — /guides/circus-nursery-ideas
+"Color Drenching Room Ideas: Bold Emerald Walls, One Color" — /guides/color-drenching-room-ideas
+"Jewel Tone Living Room Ideas: Emerald, Sapphire & Ruby" — /guides/jewel-tone-living-room-ideas
+"Dark Floral Wallpaper Ideas: Moody Bedroom Drama" — /guides/dark-floral-wallpaper-ideas
+"Colorful Maximalist Bedroom Ideas: Pink, Teal & Mustard" — /guides/maximalist-bedroom-ideas
+"Maximalist Living Room Ideas: Teal Velvet Sofa & Gallery Wall" — /guides/maximalist-living-room-ideas
+"Bold Wallpaper Ideas: Botanical Powder Room, Big Pattern" — /guides/bold-wallpaper-powder-room-ideas
+"Color Drenching 101: How to Paint a Room One Bold Color" — /guides/color-drenching-101
+(SAU DUYỆT) "Best Red Striped Curtains for a Maximalist Living Room" — /guides/best-red-striped-curtains — bài tiền, 4 sản phẩm §11.2.
+Mỗi bài traffic: 800–1500 từ, tiếng Anh, intro 1 đoạn, H2 theo từng ý, mục
+"How to Style", 3–4 FAQ, link nội bộ tới 1–2 bài liên quan. Ảnh: tái dùng ảnh
+pin 1000x1500 (hero crop landscape nếu cần).
+11.2. 4 sản phẩm đã kiểm chứng (chỉ dùng trong bài tiền, sau khi duyệt)
+Sản phẩm
+ASIN
+Sao / Review (12/11/2026)
+Ghi chú
+DriftAway Red Striped Room Darkening Curtains
+B09PMZ21RN
+4.6★ / 3,443
+Amazon's Choice. KHÔNG gọi là "Mia" (tên này không có trên Amazon)
+H.VERSAILTEX Blackout Curtains Printed Design, Taupe and Red
+B01EWBDCWA
+4.7★ / 12,997
+Overall Pick
+DriftAway Alexander Blackout Thermal Insulated Curtains, Red
+B07H5DWDDM
+4.7★ / 3,575
+
+DriftAway Farmhouse Linen Stripe Blackout Curtains, Red
+B0B6G2L26Z (52x84) / B0CHVY2BDV (52x96)
+4.5★ / 527
+
+Trước khi gắn link: DT kiểm lại giá USD + còn hàng trên máy của DT, tự lấy
+link SiteStripe Text. Giá ghi trên web lúc kiểm là giá VND giao về Việt Nam —
+không dùng giá đó trên web Mỹ.
+11.3. Frontmatter MDX (mỗi bài 1 file, đặt ở content/guides/)
+Các trường này cũng là các trường trong form admin Decap (§4.2 file admin spec).
+---
+title: "Striped Ceiling Bedroom Ideas: 15 Bold Looks"
+slug: "striped-ceiling-bedroom-ideas"
+room: "Striped Ceilings"        # 1 trong 5 phòng: Living Room | Bedroom | Nursery | Striped Ceilings | Wallpaper
+date: "2026-12-15"
+readTime: 5                      # phút
+heroImage: "/images/striped-ceiling-bedroom-hero.jpg"
+heroAlt: "Bedroom with sage green striped ceiling and cream bedding"
+excerpt: "15 striped ceiling bedroom ideas that turn a plain ceiling into the best part of the room."
+keywords: ["striped ceiling bedroom ideas", "striped ceiling design"]
+affiliate: false                 # true CHỈ ở bài tiền, sau khi duyệt
+---
+11.4. SEO kỹ thuật (bắt buộc)
+Mỗi trang: <title> < 60 ký tự (từ khóa lên đầu) + meta description
+  150–160 ký tự + Open Graph (ảnh 1200x630, lấy từ hero crop).
+URL sạch, chữ thường, gạch ngang: /guides/striped-ceiling-bedroom-ideas.
+1 H1 duy nhất mỗi trang. H2/H3 theo thứ tự, không nhảy cấp.
+sitemap.xml + robots.txt tự sinh lúc build (Next.js).
+Ảnh có alt đầy đủ; ảnh trang trí thuần có alt="".
+Schema JSON-LD Article cho bài viết, FAQPage cho khối FAQ.
+
+12. TUÂN THỦ AMAZON ASSOCIATES (ĐỌC KỸ TRƯỚC KHI NỘP)
+Nộp bằng website, không nộp bằng Pinterest. Khai cả website + Pinterest
+   làm nguồn traffic trong đơn Associates.
+Disclosure trên mọi trang có link affiliate (đầu bài + dưới mỗi nút mua):
+   "As an Amazon Associate, FunHaus earns from qualifying purchases."
+#affiliate trên pin (không phải trên web).
+1 tracking ID cho mỗi pin (định dạng funhausdecor-20 làm Store ID gợi ý;
+   mỗi pin 1 ID riêng, ví dụ fh-b3p01).
+Không ghi giá cố định trên web hay pin. Không tự bấm link của mình.
+   Không mua hàng qua link của mình (không tính đơn).
+3 đơn đủ điều kiện trong 180 ngày sau khi duyệt sơ bộ, nếu không tài
+   khoản bị đóng.
+Link Amazon chỉ dùng SiteStripe Text link (DT tự lấy trên máy DT).
+   Không rút gọn link, không giấu link.
+Trả lời "No" cho câu hỏi nội dung dành cho trẻ dưới 13 tuổi (dù có
+   chuyên mục Nursery — nội dung hướng tới phụ huynh, không phải trẻ em).
+Trước khi nộp, web phải có: domain riêng live (không *.vercel.app),
+   9 bài traffic, 4 trang About/Contact/Privacy/Disclosure, không trang
+   trắng/404/lorem ipsum, bài tiền CHƯA đăng (đăng sau khi duyệt).
+
+13. CẤU TRÚC REPO (FILE TREE)
+funhaus-website/
+├── public/
+│   ├── images/                 # JPG < 300KB: hero + ảnh bài (tái dùng ảnh pin)
+│   ├── favicon.ico             # logo F (navy + F trắng)
+│   └── og-default.jpg          # ảnh Open Graph 1200x630
+├── content/
+│   └── guides/                 # 9 file .mdx bài traffic (+ 1 file bài tiền sau duyệt)
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # header + footer + font + metadata chung
+│   │   ├── page.tsx            # trang chủ (§9.1)
+│   │   ├── living-room/page.tsx
+│   │   ├── bedroom/page.tsx
+│   │   ├── nursery/page.tsx
+│   │   ├── striped-ceilings/page.tsx
+│   │   ├── wallpaper/page.tsx
+│   │   ├── guides/[slug]/page.tsx   # trang bài (§9.3 / §9.4)
+│   │   ├── about/page.tsx
+│   │   ├── contact/page.tsx
+│   │   ├── privacy/page.tsx
+│   │   ├── disclosure/page.tsx
+│   │   └── not-found.tsx       # trang 404 (§9.8)
+│   ├── components/
+│   │   ├── Header.tsx  Footer.tsx  AnnouncementBar.tsx
+│   │   ├── ArticleCard.tsx  ProductCard.tsx  ShopTheLook.tsx
+│   │   ├── FaqAccordion.tsx  NewsletterForm.tsx
+│   │   ├── ComparisonTable.tsx  Breadcrumb.tsx  Kicker.tsx
+│   │   └── RoomBand.tsx        # dải 5 ô chuyên mục (§9.1 mục 2)
+│   ├── lib/
+│   │   ├── posts.ts            # đọc file MDX, sort theo date
+│   │   └── products.ts         # 4 sản phẩm §11.2 (chỉ dùng sau duyệt)
+│   └── styles/globals.css      # Tailwind + token màu + font
+├── tailwind.config.ts          # map toàn bộ token §2–§4 vào Tailwind
+├── next.config.mjs
+├── package.json
+└── README.md                   # cách chạy local + deploy
+
+14. BUILD & DEPLOY LÊN VERCEL (FREE)
+npx create-next-app@latest funhaus-website --typescript --tailwind --app
+   (chọn App Router, không chọn src/ mặc định thì tự tạo theo cây §13).
+Cài thêm: npm i next-mdx-remote (đọc MDX) — không cài thêm gì khác
+   nếu không thật cần.
+Chép token §2–§4 vào tailwind.config.ts; import font Playfair +
+   Instrument Sans + Spline Sans Mono từ Google Fonts trong layout.tsx
+   (dùng next/font/google để tự host, nhanh hơn link ngoài).
+Viết component theo §10, trang theo §9, bài MDX theo §11.
+Chạy local: npm run dev → kiểm ở 390px + 1280px. Build thử:
+   npm run build (phải pass, không lỗi).
+Push lên GitHub repo private → Vercel → Import Project → chọn repo →
+   Framework: Next.js → Deploy. Vercel tự build mỗi lần push main.
+Mua domain riêng (~$10–12/năm) → Vercel → Domains → Add → trỏ DNS theo
+   hướng dẫn của Vercel (thường 1 record A + 1 CNAME). Đợi SSL tự cấp
+   (vài phút đến 1 giờ).
+Kiểm tra lần cuối: domain live, 9 bài + 4 trang, không lỗi 404, tốc độ
+   mobile (PageSpeed) đạt xanh cho LCP.
+
+15. CHECKLIST NGHIỆM THU (AI BUILD XONG PHẢI TỰ CHECK HẾT)
+Build npm run build pass, không lỗi, không warning chặn.
+Domain riêng live (không phải *.vercel.app), SSL xanh.
+Trang chủ đủ 6 section theo §9.1, đúng thứ tự, hero 50/50 desktop.
+5 trang chuyên mục đều có bài, đúng màu nhấn từng phòng (§9.2).
+9 bài traffic đủ nội dung (800–1500 từ), đúng frontmatter §11.3, có
+      FAQ, có bài liên quan, ảnh có alt.
+4 trang About / Contact / Privacy / Disclosure có nội dung thật,
+      không lorem ipsum, không trang trắng.
+Không có section "Shop the Look" / nút Amazon nào hiện trước khi duyệt.
+Mobile 390px: không tràn ngang, chữ đọc được, nút bấm được (≥44px),
+      menu hamburger hoạt động, form gửi được.
+Desktop 1280px: lưới 12 cột, max-width 1320px, hero bất đối xứng.
+Màu: nút mua đỏ (không có nút mua ở v1), nút thường đen, footer sage,
+      announcement bar blush — đúng hex §2.
+Font: Playfair cho tiêu đề, Instrument Sans cho nội dung, mono cho kicker.
+Không bóng đổ ở bất cứ đâu. Bo góc 0px trừ input/nút phụ 4px.
+Ảnh < 300 KB, lazy load trừ hero, không ảnh vỡ.
+Motion: hover 150–300ms, reveal 500ms, tắt khi prefers-reduced-motion.
+SEO: title/description/OG/sitemap/robots/JSON-LD đủ cho 9 bài.
+Tốc độ: PageSpeed mobile LCP < 2.5s, không lỗi CLS lớn.
+Không lỗi console, không link chết (kiểm toàn bộ link nội bộ + Pinterest).
+
+
+16. GỢI Ý CHIA TASK (CHO AI LẬP KẾ HOẠCH)
+AI build web dùng file này + file Design System để dựng task theo nhóm sau
+(mỗi nhóm là 1 task hoặc 1 epic, làm theo đúng thứ tự):
+Setup: tạo repo Next.js 15 + Tailwind + MDX (§14 bước 1–2), cấu trúc
+   thư mục §13, chạy được local.
+Design tokens: map toàn bộ token DS §2–§6 vào tailwind.config.ts +
+   font Google Fonts (§14 bước 3). Xong mới làm giao diện.
+Khung chung: AnnouncementBar + Header + Footer theo DS §8 (visual) và
+   §9 (hành vi: sticky header, drawer mobile, form newsletter).
+Trang chủ: 6 section theo §9.1, đúng thứ tự.
+5 trang chuyên mục: 1 template dùng chung (§9.2), chỉ đổi nội dung +
+   màu nhấn từng phòng.
+Template bài viết: theo §9.3 (breadcrumb, hero, mục lục, How to Style
+   box, FAQ, bài liên quan) + 9 file MDX §11.1.
+Trang tĩnh: About / Contact / Privacy / Disclosure (§9.5–§9.7) + 404
+   (§9.8). 4 trang này phải xong trước khi nộp Amazon.
+Bài tiền (LÀM SAU, KHÔNG làm cùng đợt 1): Product Card, Shop the Look,
+   Comparison Table (§9.4 + DS §10.3/DS §10.4/DS §10.7) — chỉ code sau khi Amazon
+   duyệt, với đúng 4 ASIN §11.2.
+SEO kỹ thuật: §11.4 (title/meta/OG/sitemap/robots/JSON-LD).
+Deploy Vercel + domain riêng: §14 bước 6–8.
+QA theo checklist §15: chạy hết checklist, sửa tới khi pass toàn bộ.
+*File này là yêu cầu website duy nhất cần dùng. Design (màu, chữ, component)
+lấy ở file Design System (FUNHAUS_DESIGN_SYSTEM_20261209.md). Nội dung bài
+viết chi tiết nằm trong spec web Next.js/Vercel ngày 20/11/2026
+(NEXTJS_VERCEL_WEBSITE_SPEC_20261120.md). Khi 2 file mâu thuẫn, file này
+thắng về nội dung và cấu trúc trang, file Design System thắng về hình thức.*
