@@ -40,3 +40,18 @@ test("hero photo precedes the headline on mobile and sits on its right on deskto
     }
   }
 });
+
+test("homepage gallery photos load when the reader approaches the gallery", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 750 });
+  await page.goto("/");
+  const card = page.locator(".guide-card").first();
+  test.skip(!(await card.count()), "No published guides");
+  await expect(card.locator("img")).toHaveCount(0);
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator("img")).toBeVisible();
+  await card
+    .locator("img")
+    .evaluate((image: HTMLImageElement) => image.decode());
+});

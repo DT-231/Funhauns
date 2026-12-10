@@ -77,7 +77,7 @@ export default async function Home() {
         <section className="wrap section">
           <p className="kicker">• Latest</p>
           <h2>Fresh From the Blog</h2>
-          <GuideGrid guides={guides.slice(0, 6)} />
+          <GuideGrid guides={guides.slice(0, 6)} deferPhotos />
           <Link className="btn" href="/guides">
             View All Ideas
           </Link>
