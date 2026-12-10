@@ -105,3 +105,6 @@ Updated src/app/layout.tsx, package.json and pnpm-lock.yaml to use the static re
 Verified pnpm install --frozen-lockfile, lint, typecheck, 17 Vitest cases, production build and 10 Playwright cases. The existing desktop layout test caught a picture-wrapper ordering regression during implementation; fixed grid placement before the final build. Final pnpm test:perf with Playwright Chromium measured 2355, 2320 and 2323 ms with CLS 0 on all three runs. Lighthouse assertions and CI configuration were unchanged. Hosted Actions verification requires the new revision.
 
 A second pnpm test:perf with system Chrome passed the existing assertions. Individual LCP values were 2668, 2319 and 2314 ms with CLS 0 throughout.
+
+## Admin sign-in retry
+Updated src/app/api/cms/[action]/route.ts to request GitHub's account picker on every sign-in. Added a regression assertion in tests/unit/cms-oauth.test.ts. Before the fix, pnpm exec vitest run tests/unit/cms-oauth.test.ts failed on the missing prompt. After the fix, pnpm test (17), pnpm lint, pnpm typecheck, pnpm build and pnpm test:e2e (6) passed. The E2E run required local port access. Production sign-in with the owner's GitHub session remains unverified.

@@ -78,6 +78,7 @@ export async function GET(
       client_id: clientId,
       redirect_uri: redirect,
       scope: "repo",
+      prompt: "select_account",
       state,
       code_challenge_method: "S256",
       code_challenge: createHash("sha256").update(verifier).digest("base64url"),

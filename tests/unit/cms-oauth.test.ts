@@ -27,6 +27,7 @@ afterEach(() => {
 test("starts GitHub PKCE on the canonical callback", async () => {
   const res = await request("auth");
   const url = new URL(res.headers.get("location")!);
+  expect(url.searchParams.get("prompt")).toBe("select_account");
   expect(url.origin).toBe("https://github.com");
   expect(url.searchParams.get("redirect_uri")).toBe(
     origin + "/api/cms/callback",
