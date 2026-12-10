@@ -1,5 +1,5 @@
 import { pinterest, roomColors, type Room } from "../../config/rooms";
-import { publishedGuides } from "../../lib/content/guides";
+import { websiteGuides } from "../../lib/content/guides";
 import { Breadcrumb } from "../../components/ui/Breadcrumb";
 import { GuideGrid } from "../../components/ui/GuideGrid";
 const descriptions: Record<Room, string> = {
@@ -14,8 +14,10 @@ const descriptions: Record<Room, string> = {
   Wallpaper:
     "Explore dark florals, botanical prints, and bold wallpaper for rooms of every size.",
 };
-export function CategoryPage({ room }: { room?: Room }) {
-  const guides = publishedGuides().filter((g) => !room || g.room === room);
+export async function CategoryPage({ room }: { room?: Room }) {
+  const guides = (await websiteGuides()).filter(
+    (g) => !room || g.room === room,
+  );
   return (
     <main>
       <Breadcrumb current={room ?? "Guides"} />

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { pinterest, roomNames } from "../../config/rooms";
-import { publishedGuides } from "../../lib/content/guides";
+import { websiteGuides } from "../../lib/content/guides";
 export const metadata = { title: "About FunHaus" };
-export default function Page() {
+export default async function Page() {
   return (
     <main>
       <article className="reading section prose">
@@ -26,8 +26,8 @@ export default function Page() {
         <div className="reading section">
           <h2>Inside FunHaus</h2>
           <p>
-            {publishedGuides().length} published guides · {roomNames.length}{" "}
-            rooms and categories
+            {(await websiteGuides()).length} published guides ·{" "}
+            {roomNames.length} rooms and categories
           </p>
         </div>
       </section>

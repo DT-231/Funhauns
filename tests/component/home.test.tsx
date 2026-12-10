@@ -2,13 +2,13 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import Home from "../../src/app/page";
-import { publishedGuides, type Guide } from "../../src/lib/content/guides";
+import { websiteGuides, type Guide } from "../../src/lib/content/guides";
 vi.mock("../../src/lib/content/guides", () => ({
-  publishedGuides: vi.fn(() => []),
+  websiteGuides: vi.fn(async () => []),
 }));
 afterEach(cleanup);
-test("home offers five room routes before the first guide is published", () => {
-  render(<Home />);
+test("home offers five room routes before the first guide is published", async () => {
+  render(await Home());
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Bold Rooms, Big Pattern, Zero Boring Walls.",
   );
@@ -22,7 +22,7 @@ test("home offers five room routes before the first guide is published", () => {
   expect(screen.queryByText(/Start with striped ceilings/)).toBeNull();
 });
 
-test("latest selects six guides and features the most recent one", () => {
+test("latest selects six guides and features the most recent one", async () => {
   const guides: Guide[] = Array.from({ length: 7 }, (_, i) => ({
     slug: "sample-" + i,
     room: i === 1 ? "Striped Ceilings" : "Bedroom",
@@ -37,8 +37,8 @@ test("latest selects six guides and features the most recent one", () => {
     heroAlt: "Fixture photo",
     excerpt: "Fixture excerpt",
   }));
-  vi.mocked(publishedGuides).mockReturnValueOnce(guides);
-  const { container } = render(<Home />);
+  vi.mocked(websiteGuides).mockResolvedValueOnce(guides);
+  const { container } = render(await Home());
   expect(
     screen.getByText(/Start with striped ceilings/).getAttribute("href"),
   ).toBe("/guides/sample-1");

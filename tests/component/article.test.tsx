@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ArticleBody } from "../../src/features/articles/ArticleBody";
+vi.mock("server-only", () => ({}));
 test("article TOC links target real unique headings, including repeated titles", async () => {
   render(
     await ArticleBody({

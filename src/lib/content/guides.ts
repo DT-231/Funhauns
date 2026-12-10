@@ -1,6 +1,9 @@
 import "server-only";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { cache } from "react";
+import { connection } from "next/server";
+import { hasSupabase, storedEntries, parseGuide } from "./supabase";
 import matter from "gray-matter";
 import { schema, type Guide } from "./schema";
 export type { Guide } from "./schema";
@@ -33,3 +36,15 @@ export function publishedGuides(root = process.cwd()): Guide[] {
     (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
   );
 }
+
+export const websiteGuides = cache(async (): Promise<Guide[]> => {
+  if (!hasSupabase()) return publishedGuides();
+  await connection();
+  const today = new Date().toISOString().slice(0, 10);
+  return (await storedEntries())
+    .map(({ raw }) => parseGuide(raw))
+    .filter((g) => g.published && !g.affiliate && g.date <= today)
+    .sort(
+      (a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug),
+    );
+});

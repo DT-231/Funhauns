@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { roomNames, roomPath, pinterest } from "../../config/rooms";
-import { publishedGuides } from "../../lib/content/guides";
+import { websiteGuides } from "../../lib/content/guides";
 import { Announcement, Menu } from "./Controls";
 
 function Wordmark() {
@@ -55,8 +55,8 @@ export function Header() {
     </>
   );
 }
-export function Footer() {
-  const latest = publishedGuides().slice(0, 4);
+export async function Footer() {
+  const latest = (await websiteGuides()).slice(0, 4);
   return (
     <footer>
       <section id="newsletter" className="newsletter">

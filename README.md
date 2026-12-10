@@ -1,6 +1,6 @@
 # FunHaus
 
-FunHaus là website blog nội thất và trang trí nhà cửa bằng tiếng Anh dành cho độc giả Mỹ. Dự án được xây dựng theo hướng tĩnh (Static Site Generation) trên Next.js App Router, lưu trữ bài viết bằng MDX cục bộ và quản trị nội dung qua Decap CMS cùng domain.
+FunHaus là website blog nội thất và trang trí nhà cửa bằng tiếng Anh dành cho độc giả Mỹ. Website dùng Next.js App Router và quản trị qua Decap CMS cùng domain. Chế độ GitHub đọc MDX trong repo. Khi kích hoạt Supabase, bài được lưu trong Postgres, ảnh mới trong Storage và website đọc nội dung tại thời điểm truy cập.
 
 ## Tính năng & Các trang hiện có
 
@@ -100,3 +100,13 @@ Biên tập viên mở `/admin` trên chính domain FunHaus và đăng nhập b�
 4. Trên domain thật, kiểm tra luồng đăng nhập đúng/sai tài khoản, tạo/sửa/xóa một bài qua `/admin` và theo dõi tiến trình build. Khi xóa bài, kiểm tra URL cũ trả về 404.
 
 Callback chỉ trả access token cho cửa sổ Decap cùng origin sau khi xác minh đúng ID GitHub và quyền ghi repository. Với GitHub backend trực tiếp, trình duyệt lưu token phiên OAuth để Decap ghi commit; hãy chọn **Sign out** sau khi dùng trên máy dùng chung. `CMS_GITHUB_CLIENT_SECRET` chỉ được xử lý ở phía server. Tài liệu tham khảo: [GitHub backend](https://decapcms.org/docs/github-backend/), [external OAuth clients](https://decapcms.org/docs/external-oauth-clients/).
+
+### Lưu Guides và ảnh trên Supabase
+
+Chế độ Supabase giữ nguyên trình soạn Decap và GitHub OAuth trên `/admin`. Bài được lưu nguyên văn (frontmatter + Markdown) vào Postgres. Ảnh JPG mới được lưu trong Supabase Storage. Trang công khai đọc bài khi có yêu cầu, nên tạo, sửa, xóa hoặc đến ngày đăng đều có hiệu lực mà không cần commit hay build lại. Ngày đăng tính theo UTC. Ảnh cũ tiếp tục dùng đường dẫn của bản deploy.
+
+1. Tạo project Supabase Free dành cho FunHaus. Mở **SQL Editor** và chạy [setup.sql](supabase/setup.sql). Bảng guides chỉ cho phép truy cập bằng khóa server. Bucket public cho phép đọc ảnh; quyền upload thuộc server quản trị.
+2. Lấy **Project URL** và **Secret key** (dạng `sb_secret_…`) của project. Đặt `SUPABASE_URL` và `SUPABASE_SECRET_KEY` trong file `.env` local và trong Vercel Production. Giữ khóa trong môi trường server.
+3. Trước khi bật trên production, lấy bản mới nhất của nhánh chứa bài đã đăng. Tạm ngưng chỉnh bài trong lần chuyển này. Từ checkout đó chạy `node --env-file=.env scripts/import-guides.mjs`. Script nhập tất cả MDX hiện có và bỏ qua slug đã tồn tại khi chạy lại. Giữ ảnh cũ trong public/images. Kiểm tra các slug thực tế trong bảng guides trước khi chuyển.
+4. Deploy code và hai biến cùng một lần, giữ nguyên các biến GitHub OAuth. Kiểm tra tạo bài bằng ảnh JPG mới, mở trang chủ, chuyên mục và URL bài; sửa và xóa bài thử. Sau lần chuyển này, xuất bản qua admin không tạo deployment. Không cần tạo GitHub OAuth App mới.
+5. Nếu cần quay về backend GitHub, sao lưu các bài và ảnh mới trên Supabase trước. Gỡ cả hai biến và redeploy sẽ dùng lại nội dung MDX trong repo; thao tác này không đồng bộ ngược nội dung mới.

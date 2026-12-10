@@ -43,7 +43,7 @@ test("rejects an unbound callback before exchanging a code", async () => {
     "?code=x&state=wrong",
     "__Host-funhaus-oauth=state.verifier",
   );
-  expect(await res.text()).toContain("authorization:github:error:");
+  expect(await res.text()).toContain("Start a new sign-in");
   expect(fetch).not.toHaveBeenCalled();
 });
 test.each([
@@ -63,6 +63,9 @@ test.each([
     "__Host-funhaus-oauth=state.verifier",
   );
   const html = await res.text();
+  if (id !== 42) expect(html).toContain("Choose the authorized GitHub account");
+  if (!push)
+    expect(html).toContain("write access to the configured repository");
   expect(html.includes("fixture-token")).toBe(allowed);
   expect(html).toContain(
     allowed ? "authorization:github:success:" : "authorization:github:error:",
