@@ -4,10 +4,10 @@ import localFont from "next/font/local";
 import "../styles/globals.css";
 
 const playfair = localFont({
-  src: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2",
   variable: "--font-playfair",
   preload: false,
-  weight: "400 900",
+  weight: "400",
   display: "swap",
 });
 
@@ -20,10 +20,10 @@ const instrument = localFont({
 });
 
 const spline = localFont({
-  src: "../../node_modules/@fontsource-variable/spline-sans-mono/files/spline-sans-mono-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource/spline-sans-mono/files/spline-sans-mono-latin-400-normal.woff2",
   variable: "--font-spline",
   preload: false,
-  weight: "300 700",
+  weight: "400",
   display: "swap",
 });
 

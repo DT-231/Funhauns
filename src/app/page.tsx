@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import mobileHero from "./images/living-room-hero-mobile.avif";
 import { roomNames, roomColors, roomPath } from "../config/rooms";
 import { publishedGuides } from "../lib/content/guides";
 import { GuideGrid } from "../components/ui/GuideGrid";
@@ -11,6 +12,14 @@ export default function Home() {
   const featured = guides[0];
   return (
     <main>
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(max-width: 767px)"
+        href={mobileHero.src}
+        fetchPriority="high"
+      />
       <section className="home-hero">
         <div className="hero-copy">
           <p className="kicker">• Maximalist Home Decor</p>
@@ -30,18 +39,25 @@ export default function Home() {
             )}
           </div>
         </div>
-        <Image
-          className="hero-image"
-          quality={50}
-          fetchPriority="high"
-          decoding="sync"
-          src="/images/living-room-hero.jpg"
-          alt="Blue velvet sofa and red cushions beneath a gold-framed gallery wall in an emerald living room"
-          priority
-          width={1000}
-          height={667}
-          sizes="(min-width:768px) 50vw,100vw"
-        />
+        <picture className="order-first md:order-none min-w-0">
+          <source
+            type="image/avif"
+            media="(max-width: 767px)"
+            srcSet={mobileHero.src}
+          />
+          <Image
+            className="hero-image"
+            quality={50}
+            fetchPriority="high"
+            decoding="sync"
+            src="/images/living-room-hero.jpg"
+            alt="Blue velvet sofa and red cushions beneath a gold-framed gallery wall in an emerald living room"
+            loading="eager"
+            width={1000}
+            height={667}
+            sizes="(min-width:768px) 50vw,100vw"
+          />
+        </picture>
       </section>
       <section id="rooms" aria-label="Browse by room" className="room-band">
         {roomNames.map((room) => {

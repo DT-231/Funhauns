@@ -26,8 +26,17 @@ test("hero photo precedes the headline on mobile and sits on its right on deskto
       heading = await page.getByRole("heading", { level: 1 }).boundingBox();
     expect(photo).toBeTruthy();
     expect(heading).toBeTruthy();
-    if (width === 390)
+    if (width === 390) {
+      const source = await image.evaluate(
+        (el: HTMLImageElement) => el.currentSrc,
+      );
+      const preload = page.locator(
+        'link[rel="preload"][as="image"][type="image/avif"]',
+      );
+      expect(new URL(source).pathname).toBe(await preload.getAttribute("href"));
       expect(photo!.y + photo!.height).toBeLessThanOrEqual(heading!.y);
-    else expect(photo!.x).toBeGreaterThanOrEqual(heading!.x + heading!.width);
+    } else {
+      expect(photo!.x).toBeGreaterThanOrEqual(heading!.x + heading!.width);
+    }
   }
 });

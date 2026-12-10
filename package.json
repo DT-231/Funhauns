@@ -21,8 +21,8 @@
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "5.3.1",
-    "@fontsource-variable/playfair-display": "5.3.1",
-    "@fontsource-variable/spline-sans-mono": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
+    "@fontsource/spline-sans-mono": "5.3.1",
     "@types/mdast": "4.0.4",
     "decap-cms": "3.19.0",
     "gray-matter": "4.0.3",
