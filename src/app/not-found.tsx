@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { GuideGrid } from "../components/ui/GuideGrid";
-import { publishedGuides } from "../lib/content/guides";
-export default function NotFound() {
-  const latest = publishedGuides().slice(0, 3);
+import { websiteGuides } from "../lib/content/guides";
+export default async function NotFound() {
+  const latest = (await websiteGuides()).slice(0, 3);
   return (
     <main className="wrap section">
       <p className="kicker">404</p>

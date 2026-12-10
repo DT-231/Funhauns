@@ -1,3 +1,4 @@
+import { hasSupabase } from "../../lib/content/supabase";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { toString } from "mdast-util-to-string";
 import type { Root } from "mdast";
@@ -42,6 +43,7 @@ export async function ArticleBody({
     source,
     options: {
       mdxOptions: {
+        ...(hasSupabase() && { format: "md" as const }),
         remarkPlugins: [
           () => (tree: Root) => {
             for (const node of tree.children) {

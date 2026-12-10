@@ -1,7 +1,19 @@
 const CMS = window.CMS;
 const repo = document.querySelector('meta[name="cms-repo"]').content;
+const backend = document.querySelector('meta[name="cms-backend"]').content;
 CMS.init({
-  config: { backend: { name: "github", repo, base_url: location.origin } },
+  config: {
+    backend: {
+      name: backend,
+      repo,
+      base_url: location.origin,
+      proxy_url: "/api/cms/data",
+    },
+    ...(backend === "supabase" && {
+      media_folder: "public/images/uploads",
+      public_folder: "/images/uploads",
+    }),
+  },
 });
 
 // Suggest a slug while typing the title, preserving an editor's manual choice.

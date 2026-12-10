@@ -19,18 +19,15 @@ const headers = {
 function failure(message: string, status: number) {
   return new NextResponse(message, { status, headers });
 }
-function popup(token?: string) {
+function popup(result: { token: string } | { message: string }) {
   const nonce = randomBytes(18).toString("base64");
-  const message = token
+  const success = "token" in result;
+  const message = success
     ? "authorization:github:success:" +
-      JSON.stringify({ provider: "github", token })
-    : "authorization:github:error:" +
-      JSON.stringify({
-        message:
-          "GitHub sign-in was denied. Use the authorized FunHaus editor account with write access.",
-      });
+      JSON.stringify({ provider: "github", token: result.token })
+    : "authorization:github:error:" + JSON.stringify(result);
   const response = new NextResponse(
-    `<!doctype html><meta charset="utf-8"><title>FunHaus sign-in</title><p>${token ? "Completing sign-in…" : "Access denied."}</p><script nonce="${nonce}">
+    `<!doctype html><meta charset="utf-8"><title>FunHaus sign-in</title><p>${success ? "Completing sign-in…" : "Access denied."}</p><script nonce="${nonce}">
 if(window.opener){window.addEventListener("message",function receive(e){
 if(e.origin!==location.origin||e.source!==window.opener||e.data!=="authorizing:github")return;
 window.removeEventListener("message",receive);window.opener.postMessage(${JSON.stringify(message).replace(/</g, "\\u003c")},location.origin);
@@ -98,7 +95,10 @@ export async function GET(
     !state ||
     state !== request.nextUrl.searchParams.get("state")
   )
-    return popup();
+    return popup({
+      message:
+        "Start a new sign-in from /admin and complete it in the same browser.",
+    });
   try {
     const exchange = await fetch(
       "https://github.com/login/oauth/access_token",
@@ -116,9 +116,12 @@ export async function GET(
         }),
       },
     );
-    if (!exchange.ok) return popup();
-    const { access_token: token } = await exchange.json();
-    if (typeof token !== "string" || !token) return popup();
+    const token = exchange.ok && (await exchange.json()).access_token;
+    if (typeof token !== "string" || !token)
+      return popup({
+        message:
+          "GitHub could not exchange the sign-in code. Retry from /admin. If this persists, check the OAuth app credentials and callback URL.",
+      });
     const options = {
       cache: "no-store" as const,
       redirect: "error" as const,
@@ -128,12 +131,26 @@ export async function GET(
       },
     };
     const user = await fetch("https://api.github.com/user", options);
-    if (!user.ok || String((await user.json()).id) !== userId) return popup();
+    if (!user.ok)
+      return popup({
+        message: "GitHub could not verify your identity. Try signing in again.",
+      });
+    if (String((await user.json()).id) !== userId)
+      return popup({
+        message:
+          "Choose the authorized GitHub account or verify CMS_GITHUB_USER_ID in Vercel.",
+      });
     const access = await fetch("https://api.github.com/repos/" + repo, options);
     if (!access.ok || (await access.json()).permissions?.push !== true)
-      return popup();
-    return popup(token);
+      return popup({
+        message:
+          "Could not verify write access to the configured repository. Check the repository name and GitHub permissions.",
+      });
+    return popup({ token });
   } catch {
-    return popup();
+    return popup({
+      message:
+        "Could not complete the request to GitHub. Try signing in again.",
+    });
   }
 }

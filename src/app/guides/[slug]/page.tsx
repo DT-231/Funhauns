@@ -1,23 +1,19 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { publishedGuides } from "../../../lib/content/guides";
+import { websiteGuides } from "../../../lib/content/guides";
 import { Breadcrumb } from "../../../components/ui/Breadcrumb";
 import { GuideGrid } from "../../../components/ui/GuideGrid";
 import { ArticleBody } from "../../../features/articles/ArticleBody";
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return publishedGuides().map(({ slug }) => ({ slug }));
-}
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const guide = publishedGuides().find((g) => g.slug === slug);
+  const guide = (await websiteGuides()).find((g) => g.slug === slug);
   if (!guide) notFound();
   return { title: guide.title + " | FunHaus", description: guide.excerpt };
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const guides = publishedGuides();
+  const guides = await websiteGuides();
   const g = guides.find((item) => item.slug === slug);
   if (!g) notFound();
   const related = guides
@@ -35,6 +31,7 @@ export default async function Page({ params }: Props) {
         </p>
         <figure>
           <Image
+            unoptimized={g.heroImage.startsWith("/images/uploads/")}
             src={g.heroImage}
             alt={g.heroAlt}
             priority

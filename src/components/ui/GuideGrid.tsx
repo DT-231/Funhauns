@@ -7,6 +7,7 @@ export function GuideGrid({ guides }: { guides: Guide[] }) {
       {guides.map((g) => (
         <Link key={g.slug} href={"/guides/" + g.slug} className="guide-card">
           <Image
+            unoptimized={g.heroImage.startsWith("/images/uploads/")}
             src={g.heroImage}
             alt={g.heroAlt}
             width={1000}

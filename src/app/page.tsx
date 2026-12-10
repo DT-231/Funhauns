@@ -2,10 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import mobileHero from "./images/living-room-hero-mobile.avif";
 import { roomNames, roomColors, roomPath } from "../config/rooms";
-import { publishedGuides } from "../lib/content/guides";
+import { websiteGuides } from "../lib/content/guides";
 import { GuideGrid } from "../components/ui/GuideGrid";
-export default function Home() {
-  const guides = publishedGuides();
+export default async function Home() {
+  const guides = await websiteGuides();
   const stripedGuide = guides.find(
     (guide) => guide.room === "Striped Ceilings",
   );
@@ -87,6 +87,7 @@ export default function Home() {
         <section className="feature">
           <div className="wrap">
             <Image
+              unoptimized={featured.heroImage.startsWith("/images/uploads/")}
               src={featured.heroImage}
               alt={featured.heroAlt}
               width={1000}
